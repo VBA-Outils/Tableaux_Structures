@@ -169,6 +169,10 @@ End Property
 '-------------------------------------------------------------------------------------------------------------------------
 Property Get ColumnByPosition(Position As Long) As Range
     
+    If Position < 1 Or Position > pListTable.ListObject.ListColumns.Count Then
+        Err.Raise -604, "xlRow.Column", "Index de colonne hors limites."
+    End If
+    
     Set ColumnByPosition = pListRow.Range(Position)
 
 End Property
@@ -179,6 +183,10 @@ End Property
 ' Paramètre : Name (string)
 '-------------------------------------------------------------------------------------------------------------------------
 Property Get ColumnByName(Name As String) As Range
+    
+    If Not pListTable.HasColumn(Name) Then
+        Err.Raise -603, "xlRow.Column", "La colonne """ & Name & """ n'existe pas dans le tableau """ & pListTable.ListObject.Name & """."
+    End If
     
     Set ColumnByName = pListRow.Range(pListRow.Parent.ListColumns(Name).Index)
 
