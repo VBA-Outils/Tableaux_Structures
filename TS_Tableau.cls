@@ -10,7 +10,7 @@ Attribute VB_Exposed = False
 '
 ' https://github.com/VBA-Outils/Gerer-Tables-Parametrage
 '
-' Fonctions génériques VBA
+' Fonctions gÃ©nÃ©riques VBA
 '
 ' @license MIT (http://www.opensource.org/licenses/mit-license.php)
 '' ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ '
@@ -44,104 +44,104 @@ Attribute VB_Exposed = False
 ' +---------+------------+-----------------------------------------------------------------------------------------------+
 ' | Version | Date       | Description                                                                                   |
 ' +----------------------+-----------------------------------------------------------------------------------------------+
-' |  1.00   | 02/12/2026 | Création de la version 1.00                                                                   |
-' |  1.04   | 22/12/2026 | Ajout du nom de la feuille dans la méthode d'initialisation afin d'optimiser les accès        |
-' |         |            | Ajout de la méthode CopierColonnesVers                                                        |
-' |         |            | Suppression du "Or" de la propriété IsEmpty.                                                  |
-' |         |            | Nouveaux contrôles avant l'ajout d'une nouvelle colonne.                                      |
+' |  1.00   | 02/12/2026 | CrÃ©ation de la version 1.00                                                                   |
+' |  1.04   | 22/12/2026 | Ajout du nom de la feuille dans la mÃ©thode d'initialisation afin d'optimiser les accÃ¨s        |
+' |         |            | Ajout de la mÃ©thode CopierColonnesVers                                                        |
+' |         |            | Suppression du "Or" de la propriÃ©tÃ© IsEmpty.                                                  |
+' |         |            | Nouveaux contrÃ´les avant l'ajout d'une nouvelle colonne.                                      |
 ' +---------+------------+-----------------------------------------------------------------------------------------------+
 '
 ' +----------------------------------------------------------------------------------------------------------------------+
 ' | Module de classe : TS_Tableau                                                                                        |
-' | Descritpion      : Encapsulage des tableaux structurés (ListObjects)                                                 |
+' | Descritpion      : Encapsulage des tableaux structurÃ©s (ListObjects)                                                 |
 ' +----------------------------------------------------------------------------------------------------------------------+
 '
 '-------------------------------------------------------------------------------------------------------------------------
-' Propriétés :
+' PropriÃ©tÃ©s :
 ' +--------------------------------+--------------------+----------------------------------------------------------------+
 ' | Nom                            | Type               | Description                                                    |
 ' +--------------------------------+--------------------+----------------------------------------------------------------+
-' | ListObject                     | ListObject         | Objet "Tableau structuré"                                      |
-' | IsEmpty                        | Boolean            | tableau structuré vide ?                                       |
-' | LigneNonTrouvee                | Boolean            | la valeur recherchée par l'index a été trouvée ?               |
+' | ListObject                     | ListObject         | Objet "Tableau structurÃ©"                                      |
+' | IsEmpty                        | Boolean            | tableau structurÃ© vide ?                                       |
+' | LigneNonTrouvee                | Boolean            | la valeur recherchÃ©e par l'index a Ã©tÃ© trouvÃ©e ?               |
 ' | FinRechercheParIndex           | Boolean            | Fin de la recherche par l'index                                |
 ' +--------------------------------+--------------------+----------------------------------------------------------------+
 '
-' Méthodes :
+' MÃ©thodes :
 ' +--------------------------------+-------------------------------------------------------------------------------------+
 ' | Nom                            | Description                                                                         |
 ' +--------------------------------+-------------------------------------------------------------------------------------+
-' | Delete                         | Effacer le contenu d'un tableau structuré                                           |
-' | AutoFit                        | Ajuster les colonnes d'un tableau structuré                                         |
-' | Init                           | Initialise un tableau structuré                                                     |
-' | AjouterLigne                   | Ajout d'une ligne dans le tableau structuré                                         |
-' | AjouterColonne                 | Ajout d'une colonne dans le tableau structuré                                       |
-' | LigneParPosition               | Positionne sur une ligne à partir de sa position                                    |
-' | LigneParIndex                  | Positionne sur une ligne à partir de l'index                                        |
-' | PremiereLigneParIndex          | Positionne sur la première ligne à partir de l'index                                |
-' | LigneSuivanteParIndex          | Positionne sur la ligne suivante à partir de l'index                                |
+' | Delete                         | Effacer le contenu d'un tableau structurÃ©                                           |
+' | AutoFit                        | Ajuster les colonnes d'un tableau structurÃ©                                         |
+' | Init                           | Initialise un tableau structurÃ©                                                     |
+' | AjouterLigne                   | Ajout d'une ligne dans le tableau structurÃ©                                         |
+' | AjouterColonne                 | Ajout d'une colonne dans le tableau structurÃ©                                       |
+' | LigneParPosition               | Positionne sur une ligne Ã  partir de sa position                                    |
+' | LigneParIndex                  | Positionne sur une ligne Ã  partir de l'index                                        |
+' | PremiereLigneParIndex          | Positionne sur la premiÃ¨re ligne Ã  partir de l'index                                |
+' | LigneSuivanteParIndex          | Positionne sur la ligne suivante Ã  partir de l'index                                |
 ' | Colonne                        | Positionne sur une colonne                                                          |
-' | NumeroColonne                  | Retourne le numéro de colonne                                                       |
-' | CopierVers                     | Copie un tableau structuré dans celui-ci en préservant les données texte            |
-' | CopierColonnesVers             | Copie d'un tableau structuré par colonne si les colonnes ne sont pas disposées à la |
-' |                                | place dans les 2 tableaux structurés                                                |
-' | EffacerFiltres                 | Supprime les filtres du tableau structuré                                           |
-' | SauvegarderFiltres             | Sauvegarder les filtres du tableau structuré                                        |
-' | RestaurerFiltres               | Restaurer les filtres sauvegardés préalablement du tableau structuré                |
+' | NumeroColonne                  | Retourne le numÃ©ro de colonne                                                       |
+' | CopierVers                     | Copie un tableau structurÃ© dans celui-ci en prÃ©servant les donnÃ©es texte            |
+' | CopierColonnesVers             | Copie d'un tableau structurÃ© par colonne si les colonnes ne sont pas disposÃ©es Ã  la |
+' |                                | place dans les 2 tableaux structurÃ©s                                                |
+' | EffacerFiltres                 | Supprime les filtres du tableau structurÃ©                                           |
+' | SauvegarderFiltres             | Sauvegarder les filtres du tableau structurÃ©                                        |
+' | RestaurerFiltres               | Restaurer les filtres sauvegardÃ©s prÃ©alablement du tableau structurÃ©                |
 ' +--------------------------------+-------------------------------------------------------------------------------------+
 '
 ' Code erreur :
 ' +--------+-------------------------------------------------------------------------------------------------------------+
 ' | Code   | Description                                                                                                 |
 ' +--------+-------------------------------------------------------------------------------------------------------------+
-' | -400   | Nom de tableau structuré & NomTableau & non trouvé dans le classeur                                         |
-' | -401   | Tableau structuré non initialisé.                                                                           |
-' | -402   | Tableau structuré non initialisé.                                                                           |
+' | -400   | Nom de tableau structurÃ© & NomTableau & non trouvÃ© dans le classeur                                         |
+' | -401   | Tableau structurÃ© non initialisÃ©.                                                                           |
+' | -402   | Tableau structurÃ© non initialisÃ©.                                                                           |
 ' | -403   | Position de ligne hors limites lors de l'ajout d'une ligne                                                  |
-' | -404   | Le nom de l'index du tableau structuré & pTableauStructure.Name & n'est pas défini.                         |
+' | -404   | Le nom de l'index du tableau structurÃ© & pTableauStructure.Name & n'est pas dÃ©fini.                         |
 ' | -405   | La colonne d'index & pNomIndex & n'existe pas dans le tableau & pTableauStructure.Name                      |
-' | -406   | Le nom de l'index du tableau structuré & pTableauStructure.Name & n'est pas défini.                         |
+' | -406   | Le nom de l'index du tableau structurÃ© & pTableauStructure.Name & n'est pas dÃ©fini.                         |
 ' | -407   | La colonne d'index & pNomIndex & n'existe pas dans le tableau & pTableauStructure.Name                      |
-' | -408   | LigneSuivanteParIndex appelé sans PremiereLigneParIndex préalable.                                          |
+' | -408   | LigneSuivanteParIndex appelÃ© sans PremiereLigneParIndex prÃ©alable.                                          |
 ' | -409   | La colonne & Name & n'existe pas dans le tableau & pTableauStructure.Name                                   |
 ' | -410   | Position de ligne hors limites lors de la lecture d'une ligne                                               |
 ' | -411   | Le nom de la colonne est vide.                                                                              |
-' | -412   | La colonne & NomColonne & existe déjà.                                                                      |
+' | -412   | La colonne & NomColonne & existe dÃ©jÃ .                                                                      |
 ' | -413   | Position de colonne hors limites.                                                                           |
 ' +--------+-------------------------------------------------------------------------------------------------------------+
 
 Option Explicit
 Option Compare Text
 
-' Tableau structuré
+' Tableau structurÃ©
 Private pTableauStructure As ListObject
-' Nom de l'index du tableau structuré
+' Nom de l'index du tableau structurÃ©
 Private pNomIndex As String
 
-' Indicateur de fin de la recherche séquentielle sur l'index
+' Indicateur de fin de la recherche sÃ©quentielle sur l'index
 Private pFinRechercheParIndex As Boolean
-' Résultat de la recherche d'une clé par l'index
+' RÃ©sultat de la recherche d'une clÃ© par l'index
 Private pLigneNonTrouvee As Boolean
 
-' Numéro de la première ligne du tableau structuré dans la feuille
+' NumÃ©ro de la premiÃ¨re ligne du tableau structurÃ© dans la feuille
 Private pNumeroLigneEnteteTabStruct As Long
-' Numéro de la première occurrence trouvée lors d'une recherche séquentielle sur l'index
+' NumÃ©ro de la premiÃ¨re occurrence trouvÃ©e lors d'une recherche sÃ©quentielle sur l'index
 Private pNumeroLignePremiereOcc As Long
 
-' Cellule trouvée lors d'une recherche
+' Cellule trouvÃ©e lors d'une recherche
 Private pCelluleTabStruc As Range
 
-' Filtres du tableau structuré
+' Filtres du tableau structurÃ©
 Dim pListeFiltres As TS_Filtre_Liste
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Propriété : HeaderRowRange
-' Rôle      : Numéro de ligne de l'en-tête du tableau structuré
+' PropriÃ©tÃ© : HeaderRowRange
+' RÃ´le      : NumÃ©ro de ligne de l'en-tÃªte du tableau structurÃ©
 '-------------------------------------------------------------------------------------------------------------------------
 Property Get HeaderRowRange() As Long
     
     If pNumeroLigneEnteteTabStruct = 0 Then
-        Err.Raise -401, "TS_Tableau.HeaderRowRange", "Tableau structuré non initialisé."
+        Err.Raise -401, "TS_Tableau.HeaderRowRange", "Tableau structurÃ© non initialisÃ©."
     Else
         HeaderRowRange = pNumeroLigneEnteteTabStruct
     End If
@@ -149,8 +149,8 @@ Property Get HeaderRowRange() As Long
 End Property
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Propriété : ListObject
-' Rôle      : pointer sur un tableau structuré
+' PropriÃ©tÃ© : ListObject
+' RÃ´le      : pointer sur un tableau structurÃ©
 '-------------------------------------------------------------------------------------------------------------------------
 Property Get ListObject() As ListObject
 
@@ -159,25 +159,25 @@ Property Get ListObject() As ListObject
 End Property
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Propriété : IsEmpty
-' Rôle      : Ligne vide ?
+' PropriÃ©tÃ© : IsEmpty
+' RÃ´le      : Ligne vide ?
 '-------------------------------------------------------------------------------------------------------------------------
 Property Get IsEmpty() As Boolean
 
     Dim FirstRow As Range
 
-    ' Tester séparément les objets vides sans utiliser de "Or" qui provoquerait une erreur si la 2ème condition est en erreur mais pas la première
-    ' Test du 1er niveau de l'objet listObject qui peut être vide
+    ' Tester sÃ©parÃ©ment les objets vides sans utiliser de "Or" qui provoquerait une erreur si la 2Ã¨me condition est en erreur mais pas la premiÃ¨re
+    ' Test du 1er niveau de l'objet listObject qui peut Ãªtre vide
     If pTableauStructure Is Nothing Then
         IsEmpty = True
         Exit Property
     End If
-    ' Test du niveau suivant qui peut être vide
+    ' Test du niveau suivant qui peut Ãªtre vide
     If pTableauStructure.DataBodyRange Is Nothing Then
         IsEmpty = True
         Exit Property
     End If
-    ' Si une seule ligne est présente, on vérifie si elle est vide
+    ' Si une seule ligne est prÃ©sente, on vÃ©rifie si elle est vide
     If pTableauStructure.ListRows.Count = 1 Then
         Set FirstRow = pTableauStructure.DataBodyRange.Rows(1)
         IsEmpty = (Application.CountA(FirstRow) = 0)
@@ -188,8 +188,8 @@ Property Get IsEmpty() As Boolean
 End Property
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Propriété : LigneNonTrouvee
-' Rôle      : Indicateur de réussite de la recherche d'une ligne par l'index
+' PropriÃ©tÃ© : LigneNonTrouvee
+' RÃ´le      : Indicateur de rÃ©ussite de la recherche d'une ligne par l'index
 '-------------------------------------------------------------------------------------------------------------------------
 Property Get LigneNonTrouvee() As Boolean
     
@@ -198,8 +198,8 @@ Property Get LigneNonTrouvee() As Boolean
 End Property
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Propriété : FinRechercheParIndex
-' Rôle      : Dernière ligne de la recherche par l'index trouvée
+' PropriÃ©tÃ© : FinRechercheParIndex
+' RÃ´le      : DerniÃ¨re ligne de la recherche par l'index trouvÃ©e
 '-------------------------------------------------------------------------------------------------------------------------
 Property Get FinRechercheParIndex() As Boolean
     
@@ -208,27 +208,27 @@ Property Get FinRechercheParIndex() As Boolean
 End Property
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : EnsureDataBodyRange
-' Rôle      : Garantit que DataBodyRange est initialisé (tableau non "instable")
+' MÃ©thode   : EnsureDataBodyRange
+' RÃ´le      : Garantit que DataBodyRange est initialisÃ© (tableau non "instable")
 '-------------------------------------------------------------------------------------------------------------------------
 Private Sub EnsureDataBodyRange()
     
-    ' Les tableaux structurés Excel ont la particularité d'afficher une première ligne dans la feuille, mais cette ligne n'existe pas forcément dans le tableau structuré.
-    ' Si un accès est réalisé sur le tableau structuré vide alors une erreur 91 est retournée. Afin d'éviter cette erreur 91, une ligne est créée dans le tableau structuré.
+    ' Les tableaux structurÃ©s Excel ont la particularitÃ© d'afficher une premiÃ¨re ligne dans la feuille, mais cette ligne n'existe pas forcÃ©ment dans le tableau structurÃ©.
+    ' Si un accÃ¨s est rÃ©alisÃ© sur le tableau structurÃ© vide alors une erreur 91 est retournÃ©e. Afin d'Ã©viter cette erreur 91, une ligne est crÃ©Ã©e dans le tableau structurÃ©.
     If pTableauStructure Is Nothing Then
-        Err.Raise -401, "TS_Tableau.EnsureDataBodyRange", "Tableau structuré non initialisé."
+        Err.Raise -401, "TS_Tableau.EnsureDataBodyRange", "Tableau structurÃ© non initialisÃ©."
     End If
 
     If pTableauStructure.DataBodyRange Is Nothing Then
-        ' Crée une ligne vide pour stabiliser le tableau
+        ' CrÃ©e une ligne vide pour stabiliser le tableau
         pTableauStructure.ListRows.Add
     End If
     
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : HasColumn
-' Rôle      : Vérifie l'existence d'une colonne par son nom
+' MÃ©thode   : HasColumn
+' RÃ´le      : VÃ©rifie l'existence d'une colonne par son nom
 '-------------------------------------------------------------------------------------------------------------------------
 Public Function HasColumn(ByVal NomColonne As String) As Boolean
     
@@ -247,24 +247,24 @@ Public Function HasColumn(ByVal NomColonne As String) As Boolean
 End Function
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : AjouterLigne
-' Rôle      : Ajoute une ligne après une position donnée ou à la fin du tableau
-' Paramètre : Position (Long)
+' MÃ©thode   : AjouterLigne
+' RÃ´le      : Ajoute une ligne aprÃ¨s une position donnÃ©e ou Ã  la fin du tableau
+' ParamÃ¨tre : Position (Long)
 '-------------------------------------------------------------------------------------------------------------------------
 Public Function AjouterLigne(Optional Position As Long = 0) As TS_Ligne
 
     If pTableauStructure Is Nothing Then
-        Err.Raise -402, "TS_Tableau.AjouterColonne", "Tableau structuré non initialisé."
+        Err.Raise -402, "TS_Tableau.AjouterColonne", "Tableau structurÃ© non initialisÃ©."
     End If
     
     Set AjouterLigne = New TS_Ligne
 
-    ' Vérifier que la position est valide
+    ' VÃ©rifier que la position est valide
     If Position < 0 Or Position > pTableauStructure.ListRows.Count + 1 Then
         Err.Raise -403, "TS_Tableau.AjouterLigne", "Position de ligne hors limites."
     End If
     
-    ' Si la position n'est pas renseignée (= 0) ou que le tableau est vide
+    ' Si la position n'est pas renseignÃ©e (= 0) ou que le tableau est vide
     If Position = 0 Or pTableauStructure.ListRows.Count = 0 Then
         AjouterLigne.Init pTableauStructure.ListRows.Add(), Me
     Else
@@ -274,9 +274,9 @@ Public Function AjouterLigne(Optional Position As Long = 0) As TS_Ligne
 End Function
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : AjouterColonne
-' Rôle      : Ajoute une colonne après une position donnée ou après la dernière colonne de droite du tableau
-' Paramètre : NomColonne (string)
+' MÃ©thode   : AjouterColonne
+' RÃ´le      : Ajoute une colonne aprÃ¨s une position donnÃ©e ou aprÃ¨s la derniÃ¨re colonne de droite du tableau
+' ParamÃ¨tre : NomColonne (string)
 '             Position (Long)
 '-------------------------------------------------------------------------------------------------------------------------
 Public Sub AjouterColonne(NomColonne As String, Optional Position As Long = 0)
@@ -284,17 +284,17 @@ Public Sub AjouterColonne(NomColonne As String, Optional Position As Long = 0)
     Dim Colonne As listColumn
     
     If pTableauStructure Is Nothing Then
-        Err.Raise -402, "TS_Tableau.AjouterColonne", "Tableau structuré non initialisé."
+        Err.Raise -402, "TS_Tableau.AjouterColonne", "Tableau structurÃ© non initialisÃ©."
     End If
-    ' V2rifier que le nom de la  colonne est renseigné
+    ' V2rifier que le nom de la  colonne est renseignÃ©
     If Trim$(NomColonne) = "" Then
         Err.Raise -411, "TS_Tableau.AjouterColonne", "Le nom de la colonne est vide."
     End If
-    ' Vérifier que la colonne n'existe pas déjà
+    ' VÃ©rifier que la colonne n'existe pas dÃ©jÃ 
     If Me.HasColumn(NomColonne) Then
-        Err.Raise -412, "TS_Tableau.AjouterColonne", "La colonne """ & NomColonne & """ existe déjà."
+        Err.Raise -412, "TS_Tableau.AjouterColonne", "La colonne """ & NomColonne & """ existe dÃ©jÃ ."
     End If
-    ' Vérifier la position de la colonne ajoutée
+    ' VÃ©rifier la position de la colonne ajoutÃ©e
     If Position < 0 Or Position > pTableauStructure.ListColumns.Count + 1 Then
         Err.Raise -413, "TS_Tableau.AjouterColonne", "Position de colonne hors limites."
     End If
@@ -309,13 +309,13 @@ Public Sub AjouterColonne(NomColonne As String, Optional Position As Long = 0)
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : LigneParPosition
-' Rôle      : Pointer sur la ligne sélectionnée par son numéro dans le tableau
-' Paramètre : Position (Long)
+' MÃ©thode   : LigneParPosition
+' RÃ´le      : Pointer sur la ligne sÃ©lectionnÃ©e par son numÃ©ro dans le tableau
+' ParamÃ¨tre : Position (Long)
 '-------------------------------------------------------------------------------------------------------------------------
 Public Function LigneParPosition(ByVal Position As Long) As TS_Ligne
     
-    ' Eviter les erreurs 91 dans les tableaux structurés vides
+    ' Eviter les erreurs 91 dans les tableaux structurÃ©s vides
     Call EnsureDataBodyRange
 
     If Position < 1 Or Position > pTableauStructure.ListRows.Count Then
@@ -328,31 +328,31 @@ Public Function LigneParPosition(ByVal Position As Long) As TS_Ligne
 End Function
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : LigneParIndex
-' Rôle      : Pointer sur la ligne sélectionnée par son identifiant dans le tableau
-' Paramètre : IndexValue (Variant)
+' MÃ©thode   : LigneParIndex
+' RÃ´le      : Pointer sur la ligne sÃ©lectionnÃ©e par son identifiant dans le tableau
+' ParamÃ¨tre : IndexValue (Variant)
 '-------------------------------------------------------------------------------------------------------------------------
 Public Function LigneParIndex(IndexValue As Variant, Optional MatchCase As Boolean = False) As TS_Ligne
     
     Dim rCelluleTabStruc As Range
     
-    ' Effacer les filtres afin de pouvoir utiliser la méthode "Find" qui ne cherche pas dans les lignes masquées
+    ' Effacer les filtres afin de pouvoir utiliser la mÃ©thode "Find" qui ne cherche pas dans les lignes masquÃ©es
     Call EffacerFiltres
 
     Select Case True
-        ' Si le nom de l'index du tableau structuré n'est pas renseigné, la recherche ne fonctionne pas
+        ' Si le nom de l'index du tableau structurÃ© n'est pas renseignÃ©, la recherche ne fonctionne pas
         Case pNomIndex = ""
-            Err.Raise -404, "TS_Tableau.LigneParIndex", "Le nom de l'index du tableau structuré """ & pTableauStructure.Name & """ n'est pas défini."
-        ' Si le tableau structuré est vide alors le résultat est négatif
+            Err.Raise -404, "TS_Tableau.LigneParIndex", "Le nom de l'index du tableau structurÃ© """ & pTableauStructure.Name & """ n'est pas dÃ©fini."
+        ' Si le tableau structurÃ© est vide alors le rÃ©sultat est nÃ©gatif
         Case IsEmpty
             pLigneNonTrouvee = True
             Set LigneParIndex = Nothing
         Case Not HasColumn(pNomIndex)
             Err.Raise -405, "TS_Tableau.LigneParIndex", "La colonne d'index """ & pNomIndex & """ n'existe pas dans le tableau """ & pTableauStructure.Name & """."
         Case Else
-            ' Vérifie qu'il existe au moins une ligne dans le tableau structuré afin de gérer les premières lignes affichées mais vide pour le tableau structuré
+            ' VÃ©rifie qu'il existe au moins une ligne dans le tableau structurÃ© afin de gÃ©rer les premiÃ¨res lignes affichÃ©es mais vide pour le tableau structurÃ©
             Call EnsureDataBodyRange
-            ' Définir tous les paramètres lors d'une recherche afin de pas réutiliser à tort un paramètre initialisé par une autre recherche
+            ' DÃ©finir tous les paramÃ¨tres lors d'une recherche afin de pas rÃ©utiliser Ã  tort un paramÃ¨tre initialisÃ© par une autre recherche
             Set rCelluleTabStruc = pTableauStructure.ListColumns(pNomIndex).DataBodyRange.Find( _
                                     What:=IndexValue, LookIn:=xlValues, LookAt:=xlWhole, MatchByte:=False, SearchFormat:=False, _
                                     SearchOrder:=xlByColumns, SearchDirection:=xlNext, MatchCase:=MatchCase)
@@ -368,9 +368,9 @@ Public Function LigneParIndex(IndexValue As Variant, Optional MatchCase As Boole
 End Function
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : PremiereLigneParIndex
-' Rôle      : Recherche la première ligne qui contient une donnée dans l'index du tableau structuré
-' Paramètre : IndexValue (String)
+' MÃ©thode   : PremiereLigneParIndex
+' RÃ´le      : Recherche la premiÃ¨re ligne qui contient une donnÃ©e dans l'index du tableau structurÃ©
+' ParamÃ¨tre : IndexValue (String)
 '-------------------------------------------------------------------------------------------------------------------------
 Public Function PremiereLigneParIndex(Optional IndexValue As String, Optional MatchCase As Boolean = False) As TS_Ligne
     
@@ -379,18 +379,18 @@ Public Function PremiereLigneParIndex(Optional IndexValue As String, Optional Ma
     pFinRechercheParIndex = True
     pNumeroLignePremiereOcc = 0
 
-    ' Effacer les filtres afin de pouvoir utiliser la méthode "Find" qui ne cherche pas dans les lignes masquées
+    ' Effacer les filtres afin de pouvoir utiliser la mÃ©thode "Find" qui ne cherche pas dans les lignes masquÃ©es
     Call EffacerFiltres
 
     Select Case True
         Case pNomIndex = ""
-            Err.Raise -406, "TS_Tableau.PremiereLigneParIndex", "Le nom de l'index du tableau structuré """ & pTableauStructure.Name & """ n'est pas défini."
+            Err.Raise -406, "TS_Tableau.PremiereLigneParIndex", "Le nom de l'index du tableau structurÃ© """ & pTableauStructure.Name & """ n'est pas dÃ©fini."
         Case IsEmpty
             Set PremiereLigneParIndex = Nothing
         Case Not HasColumn(pNomIndex)
             Err.Raise -407, "TS_Tableau.PremiereLigneParIndex", "La colonne d'index """ & pNomIndex & """ n'existe pas dans le tableau """ & pTableauStructure.Name & """."
         Case Else
-            ' Eviter les erreurs 91 dans les tableaux structurés vides
+            ' Eviter les erreurs 91 dans les tableaux structurÃ©s vides
             Call EnsureDataBodyRange
             Set pCelluleTabStruc = pTableauStructure.ListColumns(pNomIndex).DataBodyRange
             Set pCelluleTabStruc = pCelluleTabStruc.Find(What:=IndexValue, LookIn:=xlValues, LookAt:=xlWhole, MatchByte:=False, _
@@ -409,8 +409,8 @@ Public Function PremiereLigneParIndex(Optional IndexValue As String, Optional Ma
 End Function
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : LigneSuivanteParIndex
-' Rôle      : Recherche la ligne suivante qui contient une donnée dans l'index du tableau structuré
+' MÃ©thode   : LigneSuivanteParIndex
+' RÃ´le      : Recherche la ligne suivante qui contient une donnÃ©e dans l'index du tableau structurÃ©
 '-------------------------------------------------------------------------------------------------------------------------
 Public Function LigneSuivanteParIndex() As TS_Ligne
     
@@ -422,14 +422,14 @@ Public Function LigneSuivanteParIndex() As TS_Ligne
     End If
     
     If pCelluleTabStruc Is Nothing Then
-        Err.Raise -408, "TS_Tableau.LigneSuivanteParIndex", "LigneSuivanteParIndex appelé sans PremiereLigneParIndex préalable."
+        Err.Raise -408, "TS_Tableau.LigneSuivanteParIndex", "LigneSuivanteParIndex appelÃ© sans PremiereLigneParIndex prÃ©alable."
     End If
     
     Set pCelluleTabStruc = pTableauStructure.ListColumns(pNomIndex).DataBodyRange.FindNext(After:=pCelluleTabStruc)
-    ' La fonction FindNext trouvera toujours une ligne si la 1ère recherche a été exécutée avec succès
-    ' Par conséquent, on ne teste pas le résultat de la recherche, cet appel ne doit pas être réalisé si l'appel PremiereLigneParIndex n'a pas été réalisé
+    ' La fonction FindNext trouvera toujours une ligne si la 1Ã¨re recherche a Ã©tÃ© exÃ©cutÃ©e avec succÃ¨s
+    ' Par consÃ©quent, on ne teste pas le rÃ©sultat de la recherche, cet appel ne doit pas Ãªtre rÃ©alisÃ© si l'appel PremiereLigneParIndex n'a pas Ã©tÃ© rÃ©alisÃ©
     lPosIndex = pCelluleTabStruc.Row - pNumeroLigneEnteteTabStruct
-    ' Si la cellule trouvée correspond à celle trouvée avec PremiereLigneParIndex alors la recherche est terminée (retour au point de départ)
+    ' Si la cellule trouvÃ©e correspond Ã  celle trouvÃ©e avec PremiereLigneParIndex alors la recherche est terminÃ©e (retour au point de dÃ©part)
     If lPosIndex = pNumeroLignePremiereOcc Then
         Set LigneSuivanteParIndex = Nothing
         pFinRechercheParIndex = True
@@ -441,17 +441,17 @@ Public Function LigneSuivanteParIndex() As TS_Ligne
 End Function
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : Init
-' Rôle      : Initialise l'objet ListRow
-' Paramètre : NomTableau (String)
+' MÃ©thode   : Init
+' RÃ´le      : Initialise l'objet ListRow
+' ParamÃ¨tre : NomTableau (String)
 '             NomIndex (String)
 '             Classeur (Workbook)
 '-------------------------------------------------------------------------------------------------------------------------
-Public Sub Init(ByVal NomTableau As String, Optional ByVal NomIndex As String, Optional Classeur As Workbook, Optional NomFeuille As String)
+Public Sub Init(ByVal NomTableau As String, Optional ByVal ByVal NomIndex As String, Optional ByVal Classeur As Workbook, Optional ByVal NomFeuille As String)
   
     Dim wsFeuille As Worksheet, ObjTableauStructure As ListObject
   
-    ' Si aucun classeur n'a été passé en paramètre
+    ' Si aucun classeur n'a Ã©tÃ© passÃ© en paramÃ¨tre
     If Classeur Is Nothing Then
         ' Parcourt tous les classeurs ouverts
         For Each Classeur In Workbooks
@@ -508,18 +508,18 @@ Public Sub Init(ByVal NomTableau As String, Optional ByVal NomIndex As String, O
         End If
     End If
     
-    Err.Raise -400, "TS_Tableau.Init", "Nom de tableau structuré """ & NomTableau & """ non trouvé dans le classeur """ & IIf(Classeur Is Nothing, ActiveWorkbook.Name, Classeur.Name) & """."
+    Err.Raise -400, "TS_Tableau.Init", "Nom de tableau structurÃ© """ & NomTableau & """ non trouvÃ© dans le classeur """ & IIf(Classeur Is Nothing, ActiveWorkbook.Name, Classeur.Name) & """."
     
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : Colonne
-' Rôle      : Pointer sur la colonne dans le tableau dont le numéro / nom correspond à Index
-' Paramètre : Index (Variant)
+' MÃ©thode   : Colonne
+' RÃ´le      : Pointer sur la colonne dans le tableau dont le numÃ©ro / nom correspond Ã  Index
+' ParamÃ¨tre : Index (Variant)
 '-------------------------------------------------------------------------------------------------------------------------
 Public Function Colonne(Index As Variant) As TS_Colonne
     
-    ' Eviter les erreurs 91 dans les tableaux structurés vides
+    ' Eviter les erreurs 91 dans les tableaux structurÃ©s vides
     Call EnsureDataBodyRange
     Set Colonne = New TS_Colonne
     Colonne.Init pTableauStructure.ListColumns(Index), Me
@@ -527,9 +527,9 @@ Public Function Colonne(Index As Variant) As TS_Colonne
 End Function
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : NumeroColonne
-' Rôle      : Pointer sur la colonne dans le tableau dont le numéro / nom correspond à Index
-' Paramètre : Name (String)
+' MÃ©thode   : NumeroColonne
+' RÃ´le      : Pointer sur la colonne dans le tableau dont le numÃ©ro / nom correspond Ã  Index
+' ParamÃ¨tre : Name (String)
 '-------------------------------------------------------------------------------------------------------------------------
 Public Function NumeroColonne(Name As String) As Long
 
@@ -541,8 +541,8 @@ Public Function NumeroColonne(Name As String) As Long
 End Function
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : Delete
-' Rôle      : Effacer le contenu d'un tableau structuré
+' MÃ©thode   : Delete
+' RÃ´le      : Effacer le contenu d'un tableau structurÃ©
 '-------------------------------------------------------------------------------------------------------------------------
 Public Sub Delete()
 
@@ -555,8 +555,8 @@ Public Sub Delete()
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : AutoFit
-' Rôle      : Ajuster les colonne du tableaus structuré
+' MÃ©thode   : AutoFit
+' RÃ´le      : Ajuster les colonne du tableaus structurÃ©
 '-------------------------------------------------------------------------------------------------------------------------
 Public Sub AutoFit()
     
@@ -567,12 +567,12 @@ Public Sub AutoFit()
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : EffacerFiltres
-' Rôle      : Supprime les filtres du tableau structuré
+' MÃ©thode   : EffacerFiltres
+' RÃ´le      : Supprime les filtres du tableau structurÃ©
 '-------------------------------------------------------------------------------------------------------------------------
 Public Sub EffacerFiltres()
     
-    ' Si aucun filtre n'est présent, VBA génère une erreur
+    ' Si aucun filtre n'est prÃ©sent, VBA gÃ©nÃ¨re une erreur
     On Error Resume Next
     If Not pTableauStructure Is Nothing Then
         If Not pTableauStructure.AutoFilter Is Nothing Then
@@ -584,8 +584,8 @@ Public Sub EffacerFiltres()
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : CopierVers
-' Rôle      : Copie les données vers un autre tableau structuré sans conversion des textes numériques en nombres
+' MÃ©thode   : CopierVers
+' RÃ´le      : Copie les donnÃ©es vers un autre tableau structurÃ© sans conversion des textes numÃ©riques en nombres
 '-------------------------------------------------------------------------------------------------------------------------
 Public Sub CopierVers(ByVal Target As TS_Tableau)
     
@@ -597,13 +597,13 @@ Public Sub CopierVers(ByVal Target As TS_Tableau)
     Set loDestination = Target.ListObject
     
     Set srcData = loSource.DataBodyRange
-    ' Si la table source est vide alors on arrête la copie afin de ne pas générer d'erreur (tableau structuré inexistant)
+    ' Si la table source est vide alors on arrÃªte la copie afin de ne pas gÃ©nÃ©rer d'erreur (tableau structurÃ© inexistant)
     If Me.IsEmpty Then
         Exit Sub
     End If
     Set dstData = loDestination.DataBodyRange
 
-    ' Ajuste la taille du tableau Destination si nécessaire
+    ' Ajuste la taille du tableau Destination si nÃ©cessaire
     If dstData.Rows.Count <> srcData.Rows.Count Then
         loDestination.Resize loDestination.Range.Resize(srcData.Rows.Count + 1)
         Set dstData = loDestination.DataBodyRange
@@ -618,8 +618,8 @@ Public Sub CopierVers(ByVal Target As TS_Tableau)
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : CopierColonnesVers
-' Rôle      : Copie les données vers un autre tableau structuré sans conversion des textes numériques en nombres
+' MÃ©thode   : CopierColonnesVers
+' RÃ´le      : Copie les donnÃ©es vers un autre tableau structurÃ© sans conversion des textes numÃ©riques en nombres
 '-------------------------------------------------------------------------------------------------------------------------
 Public Sub CopierColonnesVers(ByVal Target As TS_Tableau)
 
@@ -632,7 +632,7 @@ Public Sub CopierColonnesVers(ByVal Target As TS_Tableau)
     Set loSource = Me.ListObject
     Set loDestination = Target.ListObject
     
-    ' Vérifier si la source est vide
+    ' VÃ©rifier si la source est vide
     If loSource.DataBodyRange Is Nothing Then Exit Sub
 
     lNbreLignes = loSource.ListRows.Count
@@ -657,8 +657,8 @@ Public Sub CopierColonnesVers(ByVal Target As TS_Tableau)
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : SauvegarderFiltres
-' Rôle      : Sauvegarder les filtres du tableau structuré
+' MÃ©thode   : SauvegarderFiltres
+' RÃ´le      : Sauvegarder les filtres du tableau structurÃ©
 '-------------------------------------------------------------------------------------------------------------------------
 Public Sub SauvegarderFiltres()
 
@@ -669,8 +669,8 @@ Public Sub SauvegarderFiltres()
 End Sub
 
 '-------------------------------------------------------------------------------------------------------------------------
-' Méthode   : RestaurerFiltres
-' Rôle      : Restaurer les filtres du tableau structuré
+' MÃ©thode   : RestaurerFiltres
+' RÃ´le      : Restaurer les filtres du tableau structurÃ©
 '-------------------------------------------------------------------------------------------------------------------------
 Public Sub RestaurerFiltres()
 
